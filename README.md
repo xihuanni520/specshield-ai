@@ -50,6 +50,22 @@ Regulated engineering teams (medical devices, financial infrastructure, automoti
 
 ---
 
+## Live Screenshots (Verified on Jira Cloud `v2.1.0`)
+
+### Executive Project Compliance Hub (`jira:projectPage`)
+![SpecShield Compliance Hub](docs/screenshots/07_compliance_hub.png)
+
+### Live Issue Release Confidence Gates (`jira:issuePanel` — `SHIP` vs `BLOCK` + 1-Click Remediation)
+| Compliant Ticket (`100/100 SHIP · 5/5 Gates`) | Blocked Ticket (`15/100 BLOCK` + Remediation & KVS) |
+| :---: | :---: |
+| ![MED-1 100/100 SHIP](docs/screenshots/02_med1_ship_100.png) | ![MED-2 15/100 BLOCK](docs/screenshots/04_med2_block_15.png) |
+
+| 1-Click Remediation & Immutable Forge KVS | Multi-Industry Switch (`ISO 13485` / `SOC 2` / `ISO 26262`) |
+| :---: | :---: |
+| ![MED-2 Remediation & KVS](docs/screenshots/05_med2_remediation_kvs.png) | ![SOC 2 Rule Switch](docs/screenshots/06_soc2_rule_switch.png) |
+
+---
+
 ## Architecture
 
 ```mermaid
