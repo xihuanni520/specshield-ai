@@ -69,5 +69,5 @@ In regulated industries (medical devices, financial infrastructure, automotive/s
 - [x] Deployed to Atlassian Cloud (`development` + `production`, `Runs on Atlassian` eligible)
 - [x] Installed & end-to-end verified on live Jira Cloud site (`https://yufengchen521.atlassian.net`) with 0 UI/runtime/console errors
 - [x] Enable **Distribution → Sharing** in Atlassian Developer Console to copy the **1-click Judge Install Link**
-- [ ] Record 3.5-minute demo video (follow script above) & upload to YouTube/Loom
-- [ ] Submit on `https://codegeist2026.devpost.com` (select Primary Track: *Apps for Specialized Industries* + Bonus Tracks: *Best Agents* & *Best App with Atlassian MCP*)
+- [x] Record 1080p HD voiced demo video (`4m 11s`, `11.28 MB` -> `SpecShield_AI_Codegeist2026_Demo.mp4`) & push public GitHub repo (`https://github.com/xihuanni520/specshield-ai`)
+- [ ] Upload `SpecShield_AI_Codegeist2026_Demo.mp4` to YouTube/Vimeo/Loom & paste links into `https://codegeist2026.devpost.com` (Primary Track: *Apps for Specialized Industries* + Bonus Tracks: *Best Agents* & *Best App with Atlassian MCP*)
