@@ -1,0 +1,160 @@
+app:
+  id: ari:cloud:ecosystem::app/f7364cd2-e994-4f80-98df-804e324769ec
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # Required discovery metadata for rovo:mcp modules
+  rovo:
+    tag: specshld
+    description: Compliance, spec-drift & release-confidence auditor for regulated Jira, Rovo & MCP teams.
+    keywords:
+      - compliance
+      - spec-drift
+      - iso-13485
+      - soc2
+      - audit
+
+modules:
+  # 1. Jira Issue Panel — Live Release Confidence Score & 1-Click Remediation
+  jira:issuePanel:
+    - key: specshield-issue-panel
+      resource: issue-panel-ui
+      render: native
+      resolver:
+        function: resolver-fn
+      viewportSize: medium
+      title: SpecShield AI — Release Confidence
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  # 2. Jira Project Page — Executive Compliance & Traceability Matrix Dashboard
+  jira:projectPage:
+    - key: specshield-project-page
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: resolver-fn
+      title: SpecShield Compliance Hub
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  # 3. Rovo Agent — Bonus Prize Track: Best Agents ($1,500 x 6)
+  rovo:agent:
+    - key: specshield-auditor-agent
+      name: SpecShield Compliance Auditor
+      description: Context-aware compliance & release-confidence teammate for regulated industries (MedTech ISO 13485, FinTech SOC2, Safety-Critical Engineering).
+      prompt: >
+        You are SpecShield Compliance Auditor, an expert quality & release-assurance engineer for
+        regulated industries (MedTech ISO 13485, FinTech SOC2/PCI, Automotive ISO 26262).
+        Always use your Forge actions to inspect live Jira issue context, linked Confluence specs,
+        traceability links, separation-of-duties approvers, and unresolved blockers before giving
+        a SHIP / CONDITIONAL / BLOCK release recommendation. Cite exact issue keys, confidence
+        scores (0-100), failing compliance gates, and offer to create remediation subtasks when gaps exist.
+      conversationStarters:
+        - Audit release readiness for this Jira project under ISO 13485
+        - Check spec drift and missing verification evidence on my active issue
+        - Identify all release blockers and separation-of-duties violations
+      actions:
+        - audit-issue-context
+        - audit-project-readiness
+        - detect-spec-drift
+        - create-remediation-subtask
+
+  # 4. Atlassian MCP Server — Bonus Prize Track: Best App with Atlassian MCP ($1,500 x 6)
+  rovo:mcp:
+    - key: specshield-mcp-server
+      name: SpecShield Compliance MCP
+      tools:
+        - audit-issue-context
+        - audit-project-readiness
+        - detect-spec-drift
+        - create-remediation-subtask
+
+  # 5. Shared Forge Actions (invoked by BOTH Rovo Agent AND MCP clients!)
+  action:
+    - key: audit-issue-context
+      name: Audit Issue Release Confidence
+      function: action-audit-issue
+      actionVerb: GET
+      description: Computes a 0-100 Release Confidence Score for a Jira issue against an industry compliance profile (iso13485, soc2, iso26262), checking traceability links, Confluence spec links, verification evidence, blockers, and separation-of-duties.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key to audit (e.g., MED-42).
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Industry rule pack — iso13485, soc2, or iso26262 (defaults to project setting).
+
+    - key: audit-project-readiness
+      name: Audit Project Release Readiness
+      function: action-audit-project
+      actionVerb: GET
+      description: Scans recent Jira issues in a project to produce an aggregate Release Confidence score, pass/block breakdown, traceability coverage percentage, and top critical compliance gaps.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g., MED or FIN).
+        profile:
+          title: Compliance Profile
+          type: string
+          required: false
+          description: Industry rule pack — iso13485, soc2, or iso26262.
+
+    - key: detect-spec-drift
+      name: Detect Spec & Evidence Drift
+      function: action-detect-drift
+      actionVerb: GET
+      description: Checks whether a Jira issue has been updated after its linked Confluence specification or lacks up-to-date verification/risk-mitigation links, flagging silent spec drift.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key to analyze for specification drift.
+
+    - key: create-remediation-subtask
+      name: Create Compliance Remediation Subtask
+      function: act-create-remediation
+      actionVerb: CREATE
+      description: Creates a structured remediation subtask under a Jira issue documenting failing compliance gates and concrete corrective actions required before shipping.
+      inputs:
+        issueKey:
+          title: Parent Jira Issue Key
+          type: string
+          required: true
+          description: Parent Jira issue key under which to create the remediation task.
+        gapSummary:
+          title: Gap Summary
+          type: string
+          required: true
+          description: Concise summary of the compliance or verification gap to resolve.
+
+  function:
+    - key: resolver-fn
+      handler: index.handler
+    - key: action-audit-issue
+      handler: index.auditIssueAction
+    - key: action-audit-project
+      handler: index.auditProjectAction
+    - key: action-detect-drift
+      handler: index.detectDriftAction
+    - key: act-create-remediation
+      handler: index.createRemediationAction
+
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/issuePanel.jsx
+  - key: project-page-ui
+    path: src/frontend/projectPage.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app

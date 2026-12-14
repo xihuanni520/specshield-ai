@@ -1,0 +1,19 @@
+{
+  "name": "specshield-ai",
+  "version": "1.0.0",
+  "description": "SpecShield AI — Context-aware compliance, spec-drift & release-confidence guardian for regulated teams on Atlassian Forge, Rovo & MCP (Codegeist 2026).",
+  "private": true,
+  "scripts": {
+    "test": "node --test src/engine/complianceEngine.test.js",
+    "lint": "forge lint",
+    "deploy": "forge deploy"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/kvs": "^1.0.3",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  }
+}
