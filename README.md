@@ -13,8 +13,9 @@
 
 ---
 
-## One-Click Judge Installation (Jira Cloud — Production `v2.0.0`)
+## Demo Video & One-Click Judge Installation (Jira Cloud — Production `v2.0.0`)
 
+- **HD Demo Video (YouTube, 4m 12s)**: [Watch SpecShield AI Codegeist 2026 Demo on YouTube](https://www.youtube.com/watch?v=RQh03aSy4Ws) (`https://youtu.be/RQh03aSy4Ws`)
 - **Atlassian Forge App ID**: `ari:cloud:ecosystem::app/f7364cd2-e994-4f80-98df-804e324769ec`
 - **Distribution Status**: `Sharing with anyone` (**Runs on Atlassian** eligible — zero external API keys, zero data egress)
 - **Install on Jira Cloud**: [Click here to install SpecShield AI on any Jira Cloud site](https://developer.atlassian.com/console/install/f7364cd2-e994-4f80-98df-804e324769ec?signature=AYABeKh9j%2BEGrJaWsTCrWA3rYZcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBQngXY5V0CwojUcAeoto7SAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJ5lKbiwnfjxZjtB3AIBEIA7n%2FFg8Weow1WQ%2BT1Uq%2F8vvLhExmL5U4HNfpx2Eph4TO%2B%2FpGcIGKL%2BYBzf1vkmBdZllJwsr4MgMZgNcXcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG2cQqV4kPOoYt%2FQhoZOepMAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMlXtzu%2B6smegUbSd8AgEQgDvnLJgMfUKpgg5PHQ0ArEqZsoOh68z9ZzD4WKha0bpg3BHUJxgPXZVm4x24SnA81L%2BbHs8E1YD8sqhZUQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVl8qCWOfghbrBLAfV9i8EAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxg7%2F3Er4RVMENrNNMCARCAOxn5%2FQxEYcy%2Fp3yoVURLqN5OCmPGFjnlTAXiYZ5CCRZLWeNjU67OTlvLAlFNbhO7yyQH8w3cz%2BkTdxAlAgAAAAAMAAAQAAAAAAAAAAAAAAAAAFSrq%2F9Xc9ctTdNhHpneQ6z%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJpbputinxPy1G%2FX0AnC8FKKDNi4YimQWHqbQ052QAc5kkh3B8vUxIYtREJYqKI%2Bfwje6zweSJ%2FXslMTRW%2FJmYKoiQ%3D&product=jira)
